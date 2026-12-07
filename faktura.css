@@ -1,0 +1,223 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+
+#faktura {
+  --header: hsl(220, 82%, 28%);
+  --highlightdark: hsl(240, 24%, 62%);
+  --highlightlight: hsl(240, 17%, 86%);
+
+  color: var(--header);
+  font-family: "Roboto", sans-serif;
+
+  width: 1200px;
+  display: grid;
+  grid-template-areas:
+    "sprzedawca faktura-nr miejscowosc-data"
+    "nabywca nabywca nabywca"
+    "tabela tabela tabela"
+    "do-zaplaty do-zaplaty zestawienie";
+  grid-template-columns: 3fr 2fr 520px;
+
+  & * {
+    box-sizing: border-box;
+  }
+
+  & table {
+    /* width: 100%; */
+    border: 2px solid var(--header);
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+
+  & th {
+    padding: 0.2em;
+    background-color: var(--header);
+    color: white;
+    border: 1px solid white;
+  }
+
+  & span.small {
+    font-size: 0.8em;
+  }
+
+  & th.unit {
+    font-size: 0.8em;
+  }
+
+  & tbody > tr {
+    height: 2em;
+  }
+
+  &
+    table.produkty
+    > tbody
+    > tr
+    > :is(
+      td:nth-of-type(7),
+      td:nth-of-type(9),
+      td:nth-of-type(11),
+      td:nth-of-type(12),
+      td:nth-of-type(13),
+      td:nth-of-type(14),
+      td:nth-of-type(15)
+    ) {
+    background-color: var(--highlightlight);
+  }
+
+  & td {
+    border: 1px solid var(--header);
+  }
+
+  & .labeled-input {
+    margin: 0 0.2em;
+    border-bottom: 1px solid var(--header);
+    position: relative;
+  }
+
+  & .labeled-input > .input {
+    width: max-content;
+  }
+
+  & .label {
+    font-size: 0.6em;
+  }
+
+  & .input {
+    display: block;
+    height: 1.5em;
+    width: max-content;
+    flex-grow: 1;
+  }
+
+  & .labeled-input > .label {
+    position: absolute;
+    bottom: -6px;
+    left: 5px;
+    background-color: white;
+  }
+
+  & .flex-column {
+    display: flex;
+    flex-direction: column;
+  }
+
+  & .labeled {
+    display: flex;
+    flex-direction: row;
+  }
+
+  & .rest {
+    flex-grow: 1;
+    gap: 0.5em;
+    margin: 0.5em 0;
+  }
+  & .header {
+    writing-mode: sideways-lr;
+    background-color: var(--header);
+    color: white;
+    text-orientation: mixed;
+    text-align: center;
+  }
+
+  & .sprzedawca {
+    grid-area: sprzedawca;
+  }
+
+  & .faktura-nr {
+    grid-area: faktura-nr;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+    align-items: center;
+    justify-content: center;
+  }
+
+  & .faktura-nr > * {
+    font-size: 3em;
+    font-weight: bold;
+  }
+
+  & .miejscowosc-data {
+    grid-area: miejscowosc-data;
+  }
+
+  & .nabywca {
+    grid-area: nabywca;
+  }
+
+  & .tabela {
+    grid-area: tabela;
+  }
+
+  & .two-one {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+  }
+
+  & .one-one {
+    display: flex;
+    gap: 0.5em;
+    margin: 0 0.2em;
+    justify-content: center;
+  }
+
+  & .one-one > .input {
+    border-bottom: 1px solid var(--header);
+  }
+
+  & .big-input {
+    background-color: white;
+    border-top: 1px solid var(--header);
+    border-bottom: 1px solid var(--header);
+    display: block;
+    height: 1em;
+  }
+
+  & .do-zaplaty {
+    grid-area: do-zaplaty;
+    padding: 0.5em;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+  }
+
+  & .zestawienie {
+    grid-area: zestawienie;
+  }
+
+  & .zestawienie-label {
+    background-color: var(--highlightdark);
+    text-align: center;
+  }
+
+  & .zestawienie-label > span {
+    writing-mode: sideways-lr;
+    color: var(--header);
+    text-orientation: mixed;
+    text-align: center;
+    font-size: 0.8em;
+  }
+
+  & .zestawienie > table tr > td {
+    width: 80px;
+  }
+
+  & .zestawienie > table tr > td:is(:nth-last-of-type(1), :nth-last-of-type(3), :nth-last-of-type(6), ) {
+    background-color: var(--highlightlight);
+    width: 40px;
+  }
+
+  & .zestawienie > table tr > td:is(:nth-last-of-type(5), ) {
+    text-align: center;
+  }
+
+  & .zestawienie > table tr > td:is(:nth-of-type(1)) {
+    width: 78px;
+  }
+
+  & .razem {
+    background-color: var(--header);
+    color: white;
+    font-weight: bold;
+    text-align: center;
+  }
+}

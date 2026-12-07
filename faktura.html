@@ -1,0 +1,189 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Faktura VAT</title>
+    <link href="faktura.css" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="faktura">
+      <div class="sprzedawca labeled">
+        <div class="header">SPRZEDAWCA</div>
+        <div class="flex-column rest">
+          <div class="labeled-input"><span class="input"> </span><span class="label">Podatnik</span></div>
+          <div class="labeled-input"><span class="input"> </span><span class="label">Adres</span></div>
+          <div class="labeled-input"><span class="input"> </span><span class="label">NIP</span></div>
+        </div>
+      </div>
+      <div class="faktura-nr">
+        <span>Faktura nr</span>
+        <div class="big-input"></div>
+      </div>
+      <div class="miejscowosc-data flex-column rest">
+        <div class="labeled-input">
+          <span class="input"> </span>
+          <span class="label">Miejscowość</span>
+        </div>
+        <div class="labeled-input">
+          <span class="label">DATA WYSTAWIENIA FAKTURY:</span>
+          <span class="input" id="data-wystawienia"></span>
+        </div>
+        <div class="one-one">
+          <span class="label"
+            >Data dokonania (zakończenia) dostawy,<br />
+            wykonania usługi; otrzymania zaliczki, raty, ...</span
+          >
+          <span class="input"></span>
+        </div>
+      </div>
+      <div class="nabywca labeled">
+        <div class="header">NABYWCA</div>
+        <div class="flex-column rest">
+          <div class="labeled-input">
+            <span class="input"> </span><span class="label">Imię i nazwisko lub nazwa:</span>
+          </div>
+          <div class="two-one">
+            <div class="labeled-input"><span class="input"> </span><span class="label">Adres</span></div>
+            <div class="labeled-input"><span class="input"> </span><span class="label">NIP:</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="tabela">
+        <table class="produkty">
+          <thead>
+            <tr>
+              <th scope="col" rowspan="2" style="width: 40px">Lp.</th>
+              <th scope="col" rowspan="2" style="width: 388px">
+                <span> Nazwa (rodzaj) towaru lub usługi </span><br />
+                <span class="small"> (zakres wykonanych usług) </span>
+              </th>
+              <th scope="col" rowspan="2" style="width: 90px">Podstawa<br />prawna<br />zwolnienia<br />z podatku</th>
+              <th scope="col" rowspan="2" style="width: 60px">Miara</th>
+              <th scope="col" rowspan="2" style="width: 60px">Ilość</th>
+              <th scope="col" colspan="2">
+                C e n a<br />
+                jednostkowa<br />
+                bez podatku
+              </th>
+              <th scope="col" colspan="2">
+                W a r t o ś ć<br />
+                towarów (usług)<br />
+                bez podatku
+              </th>
+              <th scope="col">
+                Stawka<br />
+                podatku
+              </th>
+              <th scope="col" colspan="2">
+                K w o t a<br />
+                podatku
+              </th>
+              <th scope="col" colspan="2">
+                W a r t o ś ć<br />
+                towarów (usług)<br />
+                wraz z podatkiem
+              </th>
+            </tr>
+            <tr>
+              <th scope="col" class="unit" style="width: 80px">zł</th>
+              <th scope="col" class="unit" style="width: 40px">gr</th>
+              <th scope="col" class="unit" style="width: 80px">zł</th>
+              <th scope="col" class="unit" style="width: 40px">gr</th>
+              <th scope="col" class="unit" style="width: 80px">[ % ]</th>
+              <th scope="col" class="unit" style="width: 80px">zł</th>
+              <th scope="col" class="unit" style="width: 40px">gr</th>
+              <th scope="col" class="unit" style="width: 80px">zł</th>
+              <th scope="col" class="unit" style="width: 40px">gr</th>
+            </tr>
+          </thead>
+          <tbody id="produkty">
+          </tbody>
+        </table>
+      </div>
+      <div class="do-zaplaty">
+        <div class="one-one">
+          <span>Do zapłaty:</span>
+          <span class="input" id="do-zaplaty-liczba"></span>
+        </div>
+        <div class="one-one">
+          <span>Słownie:</span>
+          <span class="input" id="do-zaplaty-slownie"></span>
+        </div>
+        
+      </div>
+
+      <div class="zestawienie">
+        <table>
+          <tbody>
+            <tr id="zest23">
+              <td class="zestawienie-label" rowspan="6">
+                <span>Zestawienie sprzedaży<br />wg stawek podatku</span>
+              </td>
+              <td></td>
+              <td></td>
+              <td>23%</td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr id="zest8">
+              <td></td>
+              <td></td>
+              <td>8%</td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr id="zest5">
+              <td></td>
+              <td></td>
+              <td>5%</td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr id="zest0">
+              <td></td>
+              <td></td>
+              <td>0%</td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr id="zestzw">
+              <td></td>
+              <td></td>
+              <td>zw.</td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr id="zest-razem">
+              <td class="razem">RAZEM</td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </body>
+</html>
