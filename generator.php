@@ -5,15 +5,16 @@ function podatek(int $podatek): string
 {
   if ($podatek >= 0)
     return (string) $podatek;
-  return "zw.";
+  return "zw";
 }
 $json = json_decode(file_get_contents("php://input"), true);
+error_log(var_dump($json));
 
 // if (!empty($_POST['csrf-token'])) {
   // if (hash_equals($_SESSION['token'], $_POST['csrf-token'])) {
     $towary = $json['towary'];
     $htmlDoc = new DOMDocument();
-    $htmlDoc->loadHTML("./faktura.html");
+    $htmlDoc->loadHTML(file_get_contents("./faktura.html"));
     $faktura = $htmlDoc->getElementById("faktura");
     $dataWystawienia = $htmlDoc->getElementById("data-wystawienia");
     $produkty = $htmlDoc->getElementById("produkty");
@@ -72,15 +73,15 @@ $json = json_decode(file_get_contents("php://input"), true);
       $podatek = (int) htmlentities($towar['podatek']);
 
       $wartosc = (int) ($ilosc * $cena);
-      $kwotaPodatku = (int) (max($podatek, 0) * $wartosc);
+      $kwotaPodatku = (int) (max($podatek, 0) * $wartosc / 100);
       $wartoscZPodatkiem = $wartosc + $kwotaPodatku;
 
       $zest[$podatek]['wartosc'] += $wartosc;
-      $zest[$podatek]['kwota'] += $kwota;
+      $zest[$podatek]['kwota'] += $kwotaPodatku;
       $zest[$podatek]['wartoscZPodatkiem'] += $wartoscZPodatkiem;
 
       $suma['wartosc'] += $wartosc;
-      $suma['kwota'] += $kwota;
+      $suma['kwota'] += $kwotaPodatku;
       $suma['wartoscZPodatkiem'] += $wartoscZPodatkiem;
 
       $tr = $htmlDoc->createElement("tr");
@@ -100,26 +101,31 @@ $json = json_decode(file_get_contents("php://input"), true);
           11 => $kwotaPodatku % 100,
           12 => intdiv($wartoscZPodatkiem, 100),
           13 => $wartoscZPodatkiem % 100,
+          default => ""
         };
         $tr->appendChild($td);
       }
       $produkty->appendChild($tr);
     }
     ;
-    foreach ([23 => 0, 8 => 1, 5 => 2, 0 => 3, -1 => 4] as $podatek => $offset) {
-      error_log("zest-$podatek");
+    foreach ([23 => 1, 8 => 0, 5 => 0, 0 => 0, -1 => 0] as $podatek => $offset) {
+      $zestawienie = $htmlDoc->getElementById("zestawienie");
       $nazwa = podatek($podatek);
-      $children = $htmlDoc->getElementById("zest$nazwa")->childNodes;
-      error_log(var_dump($zestElem));
-      error_log((string)($zestElem[$podatek]));
-      error_log((string)($zestElem[$podatek]->childNodes));
-      $len = $children->length;
-      $children->item($len-7)->textContent = intdiv($zest[$podatek]['wartosc'], 100);
-      $children->item($len-6)->textContent = $zest[$podatek]['wartosc'] % 100;
-      $children->item($len-4)->textContent = intdiv($zest[$podatek]['kwota'], 100);
-      $children->item($len-3)->textContent = $zest[$podatek]['kwota'] % 100;
-      $children->item($len-2)->textContent = intdiv($zest[$podatek]['wartoscZPodatkiem'], 100);
-      $children->item($len-1)->textContent = $zest[$podatek]['wartoscZPodatkiem'] % 100;
+      $children = $htmlDoc->getElementById("zest$nazwa")->childNodes->getIterator();
+      if ($offset == 1) 
+      // error_log(var_dump($len));
+      $children->current()->textContent = intdiv($zest[$podatek]['wartosc'], 100);
+      $children->next();
+      $children->current()->textContent = $zest[$podatek]['wartosc'] % 100;
+      $children->next();
+      $children->next();
+      $children->current()->textContent = intdiv($zest[$podatek]['kwota'], 100);
+      $children->next();
+      $children->current()->textContent = $zest[$podatek]['kwota'] % 100;
+      $children->next();
+      $children->current()->textContent = intdiv($zest[$podatek]['wartoscZPodatkiem'], 100);
+      $children->next();
+      $children->current()->textContent = $zest[$podatek]['wartoscZPodatkiem'] % 100;
     }
   // }
 

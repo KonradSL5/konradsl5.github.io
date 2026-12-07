@@ -3,6 +3,7 @@
   <head>
     <title>Faktura VAT</title>
     <link href="faktura.css" rel="stylesheet" />
+    <meta charset="UTF-8" />
   </head>
   <body>
     <div id="faktura">
@@ -95,8 +96,7 @@
               <th scope="col" class="unit" style="width: 40px">gr</th>
             </tr>
           </thead>
-          <tbody id="produkty">
-          </tbody>
+          <tbody id="produkty"></tbody>
         </table>
       </div>
       <div class="do-zaplaty">
@@ -108,10 +108,9 @@
           <span>Słownie:</span>
           <span class="input" id="do-zaplaty-slownie"></span>
         </div>
-        
       </div>
 
-      <div class="zestawienie">
+      <div id="zestawienie" class="zestawienie">
         <table>
           <tbody>
             <tr id="zest23">

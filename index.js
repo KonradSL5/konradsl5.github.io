@@ -50,7 +50,7 @@ form.addEventListener("submit", (event) => {
   };
 
   /** @type {NodeListOf<HTMLDivElement>} */
-  const towary = form.querySelectorAll("pozycja");
+  const towary = form.querySelectorAll(".pozycja");
   for (const towar of towary) {
     const children = towar.children;
     const nazwa = /** @type {HTMLInputElement} */ (children[0]);
